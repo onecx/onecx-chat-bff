@@ -578,6 +578,7 @@ class ChatRestControllerTest extends AbstractTest {
         message2.setType(MessageType.ASSISTANT);
         message2.setId("msg2");
         message2.setText("message2");
+        message2.setStatus(MessageStatus.INTERRUPTED);
 
         List<Message> messages = new ArrayList<>();
         messages.add(message);
@@ -606,7 +607,9 @@ class ChatRestControllerTest extends AbstractTest {
 
         assertThat(res).isNotNull().isNotEmpty().hasSize(2);
         assertThat(res.get(0).getType()).isEqualTo(MessageTypeDTO.HUMAN);
+        assertThat(res.get(0).getStatus()).isNull();
         assertThat(res.get(1).getType()).isEqualTo(MessageTypeDTO.ASSISTANT);
+        assertThat(res.get(1).getStatus()).isEqualTo(MessageStatusDTO.INTERRUPTED);
     }
 
     @Test
