@@ -22,6 +22,7 @@ public interface MessageMapper {
 
     CreateMessage map(CreateMessageDTO createMessageDTO);
 
+    @Mapping(target = "status", ignore = true)
     MessageDTO mapToMessage(CreateMessageDTO createMessageDTO);
 
     List<MessageDTO> map(List<Message> messages);
